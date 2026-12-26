@@ -8,6 +8,8 @@ A two-page Power BI report on a sales pipeline: how much is open, won and lost, 
 
 ## What the report shows
 
+![Part of the report overview: 1,819 opportunities worth $5.4 million, with charts by stage, channel and country](visuals/overview_cropped.png)
+
 | Stage | Opportunities |
 |---|---:|
 | Identified | 446 |
