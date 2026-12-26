@@ -1,71 +1,59 @@
-📈 Marketing Funnel & Sales Pipeline Analysis Dashboard
+# Where 1,819 sales opportunities stood
 
-📝 Project Overview
-This project, completed as Task 3 of the Data Science & Analytics Internship at Future Interns, focuses on analysing the Marketing Funnel and Sales Pipeline performance. By transforming raw sales opportunity data into a dynamic Power BI dashboard, this project identifies conversion bottlenecks, evaluates channel effectiveness, and highlights top-performing sales representatives.
+Task 3 of my Data Science and Analytics internship at Future Interns, January 2026.
 
-The core objective was to move beyond simple sales tracking and calculate critical conversion metrics that drive business growth.
+A two-page Power BI report on a sales pipeline: how much is open, won and lost, by stage, channel, country and salesperson.
 
-🚀 Technical Stack
-Data Visualisation: Microsoft Power BI
+**The data:** a sample workbook of 1,819 opportunities worth $5,375,220, reported from January to June 2015.
 
-UI/UX Design: Microsoft PowerPoint (Custom SVG Backgrounds)
+## What the report shows
 
-Data Transformation: Power Query (M Language)
+| Stage | Opportunities |
+|---|---:|
+| Identified | 446 |
+| Validated | 456 |
+| Qualified | 392 |
+| Proposal | 359 |
+| Won | 133 |
+| Lost | 33 |
 
-Analytical Logic: DAX (Data Analysis Expressions)
+| Channel | Opportunities | Share |
+|---|---:|---:|
+| Telesales | 664 | 36.5% |
+| Face to face | 565 | 31.1% |
+| Partners | 456 | 25.1% |
+| Website | 134 | 7.4% |
 
-Image Hosting: IMGBB (for salesperson profile integration)
+- **1,653 opportunities were still open.** 133 had been won and 33 lost.
+- **The win rate is 80%, but only of the 166 deals that had closed.** Counted against all 1,819 opportunities, wins are 7.3%.
+- **Telesales brought in the most opportunities.** The website brought in the fewest.
 
-🛠️ Project Lifecycle
-1. UI/UX Design (The Canvas)
-Unlike standard dashboards, this project utilized a custom-built background designed in PowerPoint.
+## How to read it
 
-Created rounded-rectangle placeholders for KPIs, Funnel charts, and Tables.
+- **It is a snapshot.** Each deal is counted at the stage it was in when it was reported, so the funnel chart does not show where deals drop out.
+- **"Conversion Rate" (27%) is narrow.** It is won deals divided by won deals plus those at proposal stage: 133 of 492.
+- **It is sample data,** so none of this describes a real company.
 
-Exported as an SVG file to ensure high-resolution scaling within Power BI.
+## What I did
 
-Applied a "Glassmorphism" effect with subtle shadows to create a modern corporate look.
+- **Power Query:** changed US and UK to full country names so the map could place them, and joined the salesperson table to the opportunities.
+- **Model:** added a date table, and a Deal Status column that groups the stages into open, won and lost.
+- **DAX:** wrote measures for total opportunities, opportunity value, won, lost, win rate and conversion rate.
 
-2. Data Cleaning & ETL (Power Query)
-Normalization: Replaced country codes (UK/US) with full names (United Kingdom/United States) for better map accuracy.
+```
+Win Rate        = Won / (Won + Lost)
+Conversion Rate = Won / (Won + Proposal)
+```
 
-Data Merging: Merged the Sales Opportunity table with a Salesperson table to bring in profile image URLs.
+## Files
 
-Schema Optimisation: Established a 1:Many relationship between a custom Date Table and the fact table for time-intelligence analysis.
+| Path | What it is |
+|---|---|
+| `Data/Sales Opportunities.xlsx` | The data |
+| `Data/Map file Json.json` | The shapes for the map |
+| `powerbi/Sales_Opportunity_analysis.pbix` | The report. Open it in Power BI Desktop to use the filters. |
+| `visuals/` | Screenshots of the report |
 
-3. Analytical Calculations (DAX)Key performance indicators were built using complex DAX logic:
-Win Rate: 
-Win Rate = Opportunities Won \ (Opportunities Won + Opportunities)
+**Tools:** Power BI (Power Query, DAX), PowerPoint for the background
 
-Conversion Rate: Calculated based on opportunities reaching the 'Proposal' stage compared to those eventually won.
-Deal Status: Used a SWITCH statement to categorize various sales stages into a simplified "Open," "Won," or "Lost" status.
-
-📊 Key Visualizations & Insights
-Sales Pipeline Funnel: A vertical breakdown of the funnel from Identify → Qualified → Proposal → Final Outcome.
-
-Conversion Scorecards: Gauges displaying real-time Win Rates and Conversion Rates.
-
-Opportunity by Channel: A donut chart comparing performance across Partner, Website, Emails, and Social Media.
-
-Geographic Map: A shape map showing opportunity density across global regions.
-
-Top 5 Salesperson Detail: A table featuring profile images and conditional formatting (Data Bars) for opportunity values.
-
-💡 Business Impact
-By using this dashboard, stakeholders can:
-
-Identify Friction: Pinpoint exactly where leads are dropping off in the funnel.
-
-Optimise Spend: Reallocate marketing budget toward channels (like "Website") that show the highest conversion probability.
-
-Performance Tracking: Use the "Salesperson Details" page to provide targeted coaching to reps with lower win rates.
-
-📂 How to Use
-Download the .pbix file.
-
-Ensure to have the Sales_Opportunity_Data.xlsx file in the same directory.
-
-Open in Power BI Desktop to interact with the slicers and drill-through features.
-
-🌟 Conclusion
-This project demonstrates the power of integrating Design (PowerPoint) with Data Science (Power BI/DAX). It fulfills Task 3's requirements by providing a deep dive into funnel optimisation and conversion analytics.
+See it with my other data projects: [reilyn-naidoo.vercel.app/projects/data-analytics](https://reilyn-naidoo.vercel.app/projects/data-analytics)
